@@ -278,6 +278,9 @@ section.sobre em{font-weight:500;color:var(--crimson)}
 @media(min-width:760px){.hero .banner{grid-template-columns:minmax(0,1fr) 31%}}
 .hero .banner img{height:100%;align-self:stretch;object-fit:cover;object-position:72% top}
 .heroact{flex-direction:column;align-items:flex-start;margin-top:1.2rem}
+/* frase "Sua cartomante de confiança." logo abaixo do nome, alinhada ao texto principal */
+.hero .sub{padding-left:0;margin-top:.7rem;line-height:1.25;font-size:clamp(.82rem,4.3vw,1.4rem);white-space:nowrap}
+@media(min-width:760px){.hero .sub{font-size:clamp(1.15rem,2.9vw,2.4rem);margin-top:1rem}}
 .hero .social{flex-direction:column;align-items:flex-start;gap:.7rem}
 .hero .social .btn{font-size:1.05rem;padding:.55rem 1.3rem}
 @media(min-width:760px){.hero .social .btn{font-size:1.25rem;padding:.65rem 1.6rem}}@media(min-width:1150px){.hero .social{flex-direction:row;align-items:center;flex-wrap:nowrap;gap:1rem}}
@@ -314,7 +317,7 @@ section.sobre em{font-weight:500;color:var(--crimson)}
 
 /* saiba mais, busca e janela */
 [hidden]{display:none!important}
-.mc-more{background:none;border:0;color:var(--ivory);font:italic 1.05rem var(--body);text-decoration:underline;cursor:pointer;padding:.25rem .5rem;margin-top:.1rem}
+.mc-more{background:none;border:0;color:var(--blue);font:italic 1.05rem var(--body);text-decoration:underline;cursor:pointer;padding:.25rem .5rem;margin-top:.1rem}
 .track .mc{min-height:320px}.grid .mc{min-height:300px}
 .busca{display:flex;align-items:center;gap:.6rem;background:var(--ivory);border:2px solid var(--cherry);border-radius:999px;padding:.45rem 1.1rem;margin-top:1.3rem;max-width:520px}
 .busca:focus-within{outline:3px solid var(--blue);outline-offset:2px}
@@ -331,6 +334,31 @@ section.sobre em{font-weight:500;color:var(--crimson)}
 .sm-box li::before{content:"✶";position:absolute;left:0;top:.4rem;color:var(--crimson);font-size:.95rem}
 .sm-x{position:absolute;top:.5rem;right:.8rem;width:40px;height:40px;border:0;background:none;color:var(--cherry);font-size:2rem;line-height:1;cursor:pointer}
 .qx-alert{margin-top:.9rem;text-align:left}.qx-alert p{margin:.2rem 0}
+/* agendar com contexto */
+.cx-ov{z-index:60}
+.totop{position:fixed;left:max(.4rem,env(safe-area-inset-left));top:70%;top:70dvh;z-index:40;width:40px;height:40px;padding:0;border-radius:50%;border:1.5px solid var(--ivory);background:var(--cherry);color:var(--ivory);display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 10px rgba(40,10,6,.35);opacity:0;visibility:hidden;transform:translateY(calc(-50% + 8px));transition:opacity .25s,transform .25s,visibility .25s;-webkit-tap-highlight-color:transparent}
+.totop.on{opacity:.92;visibility:visible;transform:translateY(-50%)}
+.totop svg{width:19px;height:19px}
+a[data-wa]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cx-l{display:block;text-align:left;font-size:1.1rem;margin:1rem 0 .4rem}.cx-l small{display:block;font-style:italic;color:var(--crimson);font-size:.95rem}
+#cx-c{width:100%;box-sizing:border-box;padding:.7rem .9rem;border:1.5px solid var(--cherry);border-radius:14px;background:#fff;font:1.05rem/1.4 var(--body);color:var(--cherry);resize:vertical;min-height:6rem}
+#cx-go{display:block;margin-top:1rem}.cx-s{font-style:italic;font-size:.95rem;text-align:left;white-space:pre-line;margin:.2rem 0 0;opacity:.85}
+/* resultado do quiz: escolha, resumo, estrelinha de preço */
+.qx-pick{position:relative;padding-top:2.4rem;margin-top:1.9rem;cursor:pointer}
+.qx-pick.one{cursor:default}
+.qx-ri{position:absolute;top:.9rem;left:.9rem;width:1.1rem;height:1.1rem;border:2px solid var(--qw);border-radius:50%}
+.qx-pick.on{border:2px solid var(--qw);background:rgba(255,250,236,.95);box-shadow:0 0 0 3px rgba(160,32,32,.18)}
+.qx-pick.on .qx-ri{background:var(--qw);box-shadow:inset 0 0 0 3px #FFFAEC}
+.qx-pick:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.qx-star{position:absolute;top:-26px;right:8px;width:74px;height:74px;display:grid;place-items:center;background:var(--crimson);color:var(--ivory);font:400 1.55rem var(--disp);line-height:1;clip-path:polygon(50% 0,59% 11%,72% 6%,76% 20%,91% 21%,89% 35%,100% 43%,92% 55%,98% 68%,85% 72%,84% 86%,70% 85%,62% 98%,50% 90%,38% 98%,30% 85%,16% 86%,15% 72%,2% 68%,8% 55%,0 43%,11% 35%,9% 21%,24% 20%,28% 6%,41% 11%)}
+.qx-star span{display:block;text-align:center}.qx-star small{font-size:.7rem}
+.qx-pick .qx-k{min-height:2.4rem;padding:0 5rem 0 1.9rem;display:flex;align-items:center;justify-content:center;line-height:1.5}
+.qx-pick .qx-nome{margin-top:.5rem}
+.qx-sum p{margin:.25rem 0;font-size:.88rem;line-height:1.55}
+.qx-nota{text-align:center;font:italic 600 .95rem "Libre Baskerville",serif;color:var(--crimson);margin:-.3rem 0 .6rem}
+.qx-pers p{font-size:.95rem;line-height:1.6;margin:.3rem 0}
+.qx-hint{text-align:center;font-style:italic;font-size:.85rem;margin:.7rem 0 0}
+.qx-btn.off{opacity:.4;cursor:not-allowed;pointer-events:none}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
 </head>
@@ -379,12 +407,14 @@ section.sobre em{font-weight:500;color:var(--crimson)}
 <div class="top"><div class="wrap"><a href="#servicos">‹ Voltar aos serviços</a></div></div>
 <header class="shead"><div class="wrap"><h1>Pacotes de tiragem</h1><p>Quanto mais perguntas no pacote, menor o valor de cada uma.</p></div></header>
 <section class="wrap packs"><article class="pack"><h2>Pergunta Objetiva</h2><p>Indicada para quem deseja uma resposta direcionada sobre uma situação específica, sem precisar aprofundar muitos aspectos.</p><ul><li><div><b>1 pergunta</b></div><span class="v">R$ 20,00</span><a href="https://wa.me/5531986310896?text=Ol%C3%A1%2C%20quero%20o%20pacote%20de%201%20pergunta%20%28objetiva%29%20por%20R%24%2020%2C00" target="_blank" rel="noopener">Agendar</a></li><li><div><b>2 perguntas</b><small>R$ 17,50 cada</small></div><span class="v">R$ 35,00</span><a href="https://wa.me/5531986310896?text=Ol%C3%A1%2C%20quero%20o%20pacote%20de%202%20perguntas%20%28objetiva%29%20por%20R%24%2035%2C00" target="_blank" rel="noopener">Agendar</a></li><li><div><b>3 perguntas</b><small>R$ 15,00 cada</small></div><span class="v">R$ 45,00</span><a href="https://wa.me/5531986310896?text=Ol%C3%A1%2C%20quero%20o%20pacote%20de%203%20perguntas%20%28objetiva%29%20por%20R%24%2045%2C00" target="_blank" rel="noopener">Agendar</a></li></ul></article><article class="pack"><h2>Pergunta Detalhada</h2><p>Indicada para quem deseja compreender uma situação com mais profundidade, explorando diferentes aspectos de uma mesma questão.</p><ul><li><div><b>1 pergunta</b></div><span class="v">R$ 27,00</span><a href="https://wa.me/5531986310896?text=Ol%C3%A1%2C%20quero%20o%20pacote%20de%201%20pergunta%20%28detalhada%29%20por%20R%24%2027%2C00" target="_blank" rel="noopener">Agendar</a></li><li><div><b>2 perguntas</b><small>R$ 23,50 cada</small></div><span class="v">R$ 47,00</span><a href="https://wa.me/5531986310896?text=Ol%C3%A1%2C%20quero%20o%20pacote%20de%202%20perguntas%20%28detalhada%29%20por%20R%24%2047%2C00" target="_blank" rel="noopener">Agendar</a></li><li><div><b>3 perguntas</b><small>R$ 19,00 cada</small></div><span class="v">R$ 57,00</span><a href="https://wa.me/5531986310896?text=Ol%C3%A1%2C%20quero%20o%20pacote%20de%203%20perguntas%20%28detalhada%29%20por%20R%24%2057%2C00" target="_blank" rel="noopener">Agendar</a></li></ul></article></section></div>
-<div id="sm" class="sm-ov" hidden role="dialog" aria-modal="true" aria-labelledby="sm-t"><div class="sm-box"><button type="button" id="sm-x" class="sm-x" aria-label="Fechar">×</button><h3 id="sm-t"></h3><p id="sm-s" class="sm-s" hidden></p><p class="sm-d">Você poderá descobrir:</p><ul id="sm-l"></ul><a id="sm-a" class="btn dark" href="#" target="_blank" rel="noopener">Agendar</a></div></div>
+<div id="sm" class="sm-ov" hidden role="dialog" aria-modal="true" aria-labelledby="sm-t"><div class="sm-box"><button type="button" id="sm-x" class="sm-x" aria-label="Fechar">×</button><h3 id="sm-t"></h3><p id="sm-s" class="sm-s" hidden></p><p class="sm-d">Você poderá descobrir:</p><ul id="sm-l"></ul><a id="sm-a" class="btn dark" role="button" tabindex="0">Agendar</a></div></div>
+<div id="cx" class="sm-ov cx-ov" hidden role="dialog" aria-modal="true" aria-labelledby="cx-t"><div class="sm-box"><button type="button" id="cx-x" class="sm-x" aria-label="Fechar">×</button><h3 id="cx-t">Antes de agendar</h3><p class="sm-d">Seu pedido</p><p id="cx-s" class="cx-s"></p><label for="cx-c" class="cx-l">Conte um pouco da sua situação <small>(opcional, mas recomendado)</small></label><textarea id="cx-c" rows="4" maxlength="600" placeholder="Escreva aqui, com as suas palavras. Isso ajuda a preparar o seu atendimento."></textarea><a id="cx-go" class="btn dark" href="#" target="_blank" rel="noopener">Continuar no WhatsApp</a></div></div>
 <footer id="contato"><div class="social"><a href="https://instagram.com/cartasdaaya" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></svg>Instagram</a><a href="https://tiktok.com/@cartasdaaya" target="_blank" rel="noopener"><svg class="f" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3c.3 2.4 1.9 4 4 4.2v3.1c-1.5 0-2.9-.5-4-1.3v6.3a6 6 0 1 1-6-6c.3 0 .6 0 .9.1v3.2a2.9 2.9 0 1 0 2 2.7V3h3.1z"/></svg>TikTok</a><a href="https://youtube.com/@cartasdaaya" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="3.5"/><path d="M10 9.4l5 2.6-5 2.6z" fill="currentColor" stroke="none"/></svg>YouTube</a><a href="https://wa.me/5531986310896?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20consulta" target="_blank" rel="noopener">WhatsApp</a></div><p>© 2026 Ayá D’Maria · Cartomante</p></footer>
 
+<button type="button" id="totop" class="totop" aria-label="Voltar ao início da página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script>
 const M=[["Campo Profissional",40],["Chá de Sumiço",40],["Cruz Guia",40],["Encontro do Amor",45],["Insistir ou Passar",40],["Interpretando Sonhos",36],["Lança de Judas",38],["Meu Protetor",36],["Meu Querido Ex",40],["Oh, Meu Amor!",36],["Relações Passadas",38],["Será que é Amor?",36],["Templo de Afrodite",45],["Tendência Mensal",45]];
-const DESC={"Carta Interpretativa": ["Mensagem complementar e intuitiva", "Aprofundamento dos resultados de uma consulta", "Esclarecimentos sobre pontos que merecem atenção", "Nova perspectiva sobre a situação vivenciada"], "Junção de Arcanos": ["Como seu Arcano Pessoal interage com a energia do ano", "Como essas influências se complementam", "Quais direcionamentos elas oferecem para seu momento atual"], "Arcano Pessoal": ["Qual arcano representa sua essência", "Seus potenciais e características", "Seus desafios e aprendizados ao longo da vida"], "Arcano Anual": ["Qual energia rege seu ano", "Temas e oportunidades em destaque", "Desafios e lições presentes durante o ciclo"], "Encontro do Amor": ["Como você está energeticamente no amor", "Qual tipo de amor você realmente precisa", "O que precisa expressar para viver relações mais leves", "O que precisa aprender a doar e receber", "Como abrir caminhos para encontrar um novo amor"], "Oh, Meu Amor!": ["Quais são suas maiores qualidades", "O que precisa aprender a negar ou deixar para trás", "Quais dificuldades podem estar impedindo seu crescimento", "Quem é seu verdadeiro eu e como fortalecer sua essência"], "Interpretando Sonhos": ["Por que determinado sonho veio até você", "Qual mensagem ele carrega para este momento", "O que pode estar oculto por trás dos símbolos e acontecimentos", "Qual conselho das cartas para compreender melhor o sonho"], "Chá de Sumiço": ["Os verdadeiros motivos do afastamento ou sumiço", "Se essa pessoa ainda pensa em você", "Quais sentimentos ela nutre por você atualmente", "Se existe intenção de voltar a procurar você", "Se os caminhos de vocês ainda têm potencial para se reencontrar"], "Será que é Amor?": ["Se essa pessoa já reparou em você", "O que ela pensa sobre você", "Se existe potencial para que os caminhos de vocês se cruzem"], "Templo de Afrodite": ["Pensamentos de ambos", "Sentimentos de ambos", "Desejos de ambos", "Tendência futura da conexão"], "Insistir ou Passar": ["Como está a energia da relação neste momento", "Se existe potencial para se tornar um relacionamento sério", "Quais são as verdadeiras intenções dessa pessoa", "Se vale a pena continuar investindo nessa relação", "Qual o conselho das cartas para tomar a melhor decisão amorosa"], "Meu Querido Ex": ["O que essa pessoa sente por você", "Quais são as tendências para o futuro da relação", "Se houve mudanças de atitudes e comportamentos", "Quais são as verdadeiras intenções envolvidas", "Qual o conselho das cartas para essa situação"], "Lança de Judas": ["Como essa pessoa se mostra ao mundo", "Quem ela realmente é", "O que a motiva", "Quais são suas verdadeiras intenções"], "Campo Profissional": ["Qual imagem você transmite no ambiente de trabalho", "O que seus superiores pensam sobre você", "Como está seu desempenho profissional", "As tendências para sua permanência ou mudanças na carreira", "O que pode ser melhorado para alcançar melhores resultados"], "Cruz Guia": ["O que está favorecendo a situação", "Quais obstáculos precisam de atenção", "Qual direção as energias estão tomando", "O possível resultado caso tudo continue como está", "O verdadeiro estado atual da questão"], "Meu Protetor": ["Qual energia seu guia transmite para você", "Como fortalecer sua conexão e se aproximar dessa energia", "Como seu guia atua em sua vida", "Quais ensinamentos procura lhe transmitir"], "Relações Passadas": ["Como vocês se conheceram", "Qual era a proximidade e o vínculo entre vocês", "Como foi a relação e quais experiências marcaram essa história", "Se foi uma relação duradoura e como essa conexão se desenvolveu"], "Tendência Mensal": ["Amoroso: tendências e possibilidades para sua vida amorosa", "Sentimental: como estarão suas emoções e seu estado emocional durante o mês", "Financeiro: energias, oportunidades e desafios financeiros", "Espiritual: energias em evidência na sua caminhada espiritual", "Obstáculo do mês: quais desafios ou situações podem exigir mais atenção", "Conselho: orientações para conduzir seu mês com mais consciência e direcionamento"]};
+const DESC={"Carta Interpretativa": ["Mensagem complementar e intuitiva", "Aprofundamento dos resultados de uma consulta", "Esclarecimentos sobre pontos que merecem atenção", "Nova perspectiva sobre a situação vivenciada"], "Junção de Arcanos": ["Como seu Arcano Pessoal interage com a energia do ano", "Como essas influências se complementam", "Quais direcionamentos elas oferecem para seu momento atual"], "Arcano Pessoal": ["Qual arcano representa sua essência", "Seus potenciais e características", "Seus desafios e aprendizados ao longo da vida"], "Arcano Anual": ["Qual energia rege seu ano", "Temas e oportunidades em destaque", "Desafios e lições presentes durante o ciclo"], "Encontro do Amor": ["Você agora", "Tipo de amor que você precisa", "O que você precisa expressar", "O que você precisa doar", "O que você precisa receber", "Como encontrar um novo amor?"], "Oh, Meu Amor!": ["Suas qualidades", "O que você deve dizer não", "Suas dificuldades", "Seu verdadeiro eu"], "Interpretando Sonhos": ["Por que estou tendo esse sonho?", "O que esse sonho tem a me dizer?", "Qual a mensagem oculta nesse sonho?", "Conselho"], "Chá de Sumiço": ["Quais os motivos para essa pessoa se afastar ou sumir?", "Ela ainda pensa em mim?", "Quais sentimentos essa pessoa tem por mim?", "Tem intenção de me procurar?", "Temos caminhos juntos?"], "Será que é Amor?": ["Essa pessoa já reparou em mim?", "O que ela pensa sobre mim?", "Temos caminhos juntos?"], "Templo de Afrodite": ["Pensamentos", "Sentimentos", "Desejos", "Obstáculo atual", "Tendência futura"], "Insistir ou Passar": ["Como está a energia da relação?", "Nossa relação pode virar algo sério?", "Quais intenções essa pessoa tem comigo?", "Vale a pena investir nessa relação?", "Conselho"], "Meu Querido Ex": ["Sentimentos", "Possível futuro…", "Mudou as atitudes?", "Quais as intenções?", "Conselho"], "Lança de Judas": ["O que essa pessoa aparenta ser?", "Quem ela realmente é?", "Quais as motivações dessa pessoa?", "Quais as intenções dessa pessoa?"], "Campo Profissional": ["Qual energia transmito no trabalho?", "O que meu/minha chefe pensa sobre mim?", "Estou sendo produtivo?", "Vou permanecer nesse trabalho?", "O que devo melhorar?"], "Cruz Guia": ["Aspectos positivos", "Aspectos negativos", "Caminhos ou direção", "Potencial resultado", "Estado atual"], "Meu Protetor": ["Qual energia seu guia transmite para você", "Como fortalecer sua conexão e se aproximar dessa energia", "Como seu guia atua em sua vida", "Quais ensinamentos procura lhe transmitir"], "Relações Passadas": ["Nós nos conhecemos? Como nos conhecemos?", "Qual proximidade existia?", "Como foi a relação?", "Foi uma relação duradoura?"], "Tendência Mensal": ["Amoroso/relações", "Profissional/financeiro", "Energia geral", "Obstáculo mensal", "Sentimental", "Espiritual", "Conselho"]};
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const wa=t=>'https://wa.me/5531986310896?text='+encodeURIComponent(t);
 const card=(n,p,s,metodo)=>{const d=DESC[n],nome=n+(s?' ('+s+')':'');
@@ -404,11 +434,22 @@ document.getElementById('grid2').innerHTML=O.map(([n,p,s])=>card(n,p,s,0)).join(
 const sm=document.getElementById('sm');let smFoco=null;
 function abrirSm(n,s,m){document.getElementById('sm-t').textContent=n;const e=document.getElementById('sm-s');e.textContent=s||'';e.hidden=!s;
  document.getElementById('sm-l').innerHTML=DESC[n].map(x=>'<li>'+x+'</li>').join('');
- document.getElementById('sm-a').href=wa(m?'Olá, quero agendar o método '+n:'Olá, quero agendar: '+n+(s?' ('+s+')':''));
+ document.getElementById('sm-a').dataset.wa=wa(m?'Olá, quero agendar o método '+n:'Olá, quero agendar: '+n+(s?' ('+s+')':''));
  smFoco=document.activeElement;sm.hidden=false;document.body.style.overflow='hidden';document.getElementById('sm-x').focus()}
 function fecharSm(){sm.hidden=true;document.body.style.overflow='';if(smFoco)smFoco.focus()}
 document.addEventListener('click',e=>{const b=e.target.closest('.mc-more');if(b)abrirSm(b.dataset.n,b.dataset.s,b.dataset.m);else if(e.target===sm||e.target.closest('#sm-x'))fecharSm()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sm.hidden)fecharSm()});
+/* Agendar: pede um contexto opcional antes de abrir o WhatsApp */
+const cx=document.getElementById('cx'),cxC=document.getElementById('cx-c'),cxGo=document.getElementById('cx-go');let cxBase='',cxUrl='',cxFoco=null;
+function cxLink(){const c=cxC.value.trim();cxGo.href=cxUrl+encodeURIComponent(cxBase+(c?'\n\nContexto: '+c:''))}
+function abrirCx(a){const u=new URL(a.dataset.wa);cxBase=u.searchParams.get('text')||'';cxUrl=u.origin+u.pathname+'?text=';document.getElementById('cx-s').textContent=cxBase;cxC.value='';cxLink();cxFoco=document.activeElement;cx.hidden=false;document.body.style.overflow='hidden';cxC.focus()}
+function fecharCx(){cx.hidden=true;document.body.style.overflow=sm.hidden?'':'hidden';if(cxFoco&&cxFoco.focus)cxFoco.focus()}
+cxC.addEventListener('input',cxLink);
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-wa]');
+ if(e.target.closest('#cx-go')){setTimeout(fecharCx,150);return}
+ if(a){e.preventDefault();abrirCx(a);return}
+ if(e.target===cx||e.target.closest('#cx-x'))fecharCx()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!cx.hidden){fecharCx();e.stopImmediatePropagation()}},true);
 /* busca de serviços */
 const busca=document.getElementById('busca'),vazio=document.getElementById('busca-vazio');
 function filtrar(){const q=norm(busca.value).split(/\s+/).filter(Boolean);let total=0;
@@ -418,6 +459,14 @@ function filtrar(){const q=norm(busca.value).split(/\s+/).filter(Boolean);let to
  vazio.hidden=!(q.length&&!total)}
 busca.addEventListener('input',filtrar);
 const fq=document.getElementById('faq').cloneNode(true);fq.removeAttribute('id');vs.appendChild(fq);
+/* botões de agendar: abrem primeiro a janela de contexto. Sem link real, para o WhatsApp não abrir junto */
+document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>{if(a.closest('footer,#qz,#cx,.social'))return;a.dataset.wa=a.href;a.removeAttribute('href');a.removeAttribute('target');a.removeAttribute('rel');a.setAttribute('role','button');a.tabIndex=0});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('a[data-wa]')){e.preventDefault();e.target.click()}});
+/* botão discreto para voltar ao início */
+const topBtn=document.getElementById('totop');
+function topoVis(){topBtn.classList.toggle('on',window.scrollY>500)}
+addEventListener('scroll',topoVis,{passive:true});topoVis();
+topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
 /*LOGIC_START*/
 /* ==================================================================
    QUIZ CARTAS DA AYÁ · LÓGICA (não mexe na aparência)
@@ -446,23 +495,28 @@ const QUIZ_TITULOS={sit:{_:'Qual dessas situações se parece com a sua?',pessoa
 const _PQ=['pq_amor','pq_ex','pq_amizade','pq_trabalho','pq_familia','pq_outra'];
 const QUIZ_OBJ_TABELA=[
 /* pessoas */
-['p_sente','Descobrir o que alguém sente ou pensa sobre mim','pessoa',['am_interesse','am_conhecendo','am_relacionamento','am_confusa','am_afastou','pq_amor','pq_ex','pq_amizade','pq_trabalho','pq_familia','pq_outra']],
+['p_pensa','Descobrir o que alguém pensa sobre mim','pessoa',['am_interesse','am_conhecendo','am_relacionamento','am_confusa','am_afastou','pq_amor','pq_ex','pq_amizade','pq_trabalho','pq_familia','pq_outra']],
+['p_sente','Descobrir o que alguém sente por mim','pessoa',['am_interesse','am_conhecendo','am_relacionamento','am_confusa','am_afastou','pq_amor','pq_ex','pq_amizade','pq_trabalho','pq_familia','pq_outra']],
 ['p_reparou','Saber se chamei a atenção dessa pessoa','pessoa',['am_interesse','am_conhecendo','pq_amor']],
 ['p_potencial','Saber se existe potencial para um relacionamento','relacao',['am_interesse','am_conhecendo','am_confusa','pq_amor']],
 ['p_intencoes','Descobrir as verdadeiras intenções de alguém','pessoa',['am_interesse','am_conhecendo','am_relacionamento','am_confusa','am_afastou',..._PQ,'tr_alguem','rs_desconfio','rs_compreender']],
 ['p_comportamento','Entender o comportamento ou as atitudes de uma pessoa','pessoa',['am_interesse','am_relacionamento','am_confusa','am_afastou',..._PQ,'tr_alguem','rs_conflitos','rs_compreender','rs_desconfio']],
 ['p_quem','Descobrir quem a pessoa realmente é','pessoa',['am_conhecendo','am_confusa',..._PQ,'tr_alguem','rs_desconfio','rs_compreender']],
 ['p_confiar','Saber se posso confiar nessa pessoa','pessoa',['am_conhecendo','am_relacionamento',..._PQ,'tr_alguem','rs_desconfio','rs_manter']],
+['p_aparenta','Saber o que essa pessoa aparenta ser','pessoa',['am_conhecendo','am_confusa',..._PQ,'tr_alguem','rs_desconfio','rs_compreender']],
+['p_motivacoes','Entender o que motiva essa pessoa','pessoa',['am_conhecendo','am_confusa',..._PQ,'tr_alguem','rs_desconfio','rs_compreender']],
 ['p_representa','Compreender o que essa pessoa representa na minha vida','pessoa',_PQ],
 /* afastamento */
 ['a_motivo','Compreender o motivo de um afastamento ou sumiço','afastamento',['am_afastou','rs_afastou',..._PQ]],
 ['a_pensa','Saber se essa pessoa ainda pensa em mim','afastamento',['am_afastou','rs_afastou',..._PQ]],
 ['a_sentimentos','Saber que sentimentos ela tem por mim hoje','afastamento',['am_afastou','rs_afastou','pq_amor','pq_ex']],
 ['a_reaproximacao','Saber se existe possibilidade de reaproximação','afastamento',['am_afastou','rs_afastou','pq_amor','pq_ex','pq_amizade']],
+['a_procurar','Saber se essa pessoa tem intenção de me procurar','afastamento',['am_afastou','rs_afastou',..._PQ]],
 ['a_energias','Entender as energias atuais entre nós','afastamento',['am_afastou','am_confusa','pq_amor']],
 /* relação */
 ['r_futuro','Enxergar a tendência futura da relação','relacao',['am_relacionamento','am_confusa','am_afastou','pq_amor','pq_ex']],
 ['r_desejos','Compreender os desejos e sentimentos de ambos','relacao',['am_relacionamento','am_confusa','pq_amor']],
+['r_obstaculo','Entender o obstáculo atual da relação','relacao',['am_relacionamento','am_confusa','pq_amor']],
 ['r_insistir','Saber se devo insistir ou seguir em frente','decisao_amor',['am_continuar','am_confusa','am_interesse','am_afastou','pq_amor','pq_ex']],
 /* passado */
 ['ps_relacao','Compreender uma relação do passado','passado',['am_passado','pq_ex']],
@@ -470,10 +524,11 @@ const QUIZ_OBJ_TABELA=[
 ['ps_marcou','Entender o que marcou essa história','passado',['am_passado','pq_ex']],
 ['ps_ex','Saber o que um(a) ex-parceiro(a) sente ou quer hoje','pessoa',['am_passado','pq_ex']],
 /* autoconhecimento e novo amor */
-['s_padroes','Entender os padrões que se repetem em mim','amor_proprio',['am_padroes']],
+['s_padroes','Entender minhas dificuldades e o que me impede de crescer','amor_proprio',['am_padroes']],
 ['s_essencia','Conhecer minhas qualidades e minha essência','amor_proprio',['am_padroes']],
 ['s_limites','Aprender a estabelecer limites','amor_proprio',['am_padroes']],
 ['s_curar','Entender o que ainda preciso curar antes de me envolver','amor_proprio',['am_padroes','am_caminhos']],
+['n_agora','Entender como estou agora no amor','novo_amor',['am_caminhos']],
 ['n_atrair','Atrair um novo relacionamento','novo_amor',['am_caminhos']],
 ['n_tipo','Descobrir o tipo de amor que combina comigo','novo_amor',['am_caminhos']],
 ['n_caminhos','Descobrir os caminhos da minha vida amorosa','novo_amor',['am_caminhos']],
@@ -499,14 +554,14 @@ const QUIZ_OBJ_TABELA=[
 ['so_simbolos','Descobrir o que está oculto nos símbolos do sonho','sonho',['so_recorrente','so_marcou','so_especifico']],
 ['so_aviso','Saber se ele traz um aviso ou orientação espiritual','sonho',['so_marcou','so_especifico']],
 ['so_repete','Entender por que sonho sempre com a mesma pessoa, situação ou símbolo','sonho',['so_recorrente']],
-['so_conselho','Receber o conselho das cartas para lidar com o sonho','sonho',['so_recorrente','so_marcou','so_especifico']],
+['so_conselho','Conselho','sonho',['so_recorrente','so_marcou','so_especifico']],
 /* orientação e decisões */
 ['o_decisao','Receber orientação sobre uma decisão','decisao',['si_decisao','si_conselho','rs_manter']],
 ['o_momento','Entender melhor o momento atual antes de agir','orientacao',['si_acontecendo','si_dificuldades','si_parada','es_situacao']],
 ['o_pontos','Enxergar o que está favorecendo e o que está atrapalhando','orientacao',['si_decisao','si_dificuldades','si_acontecendo']],
 ['o_obstaculos','Saber quais obstáculos precisam de atenção','orientacao',['si_dificuldades','si_parada','es_situacao']],
 ['o_desdobramentos','Avaliar os caminhos e desdobramentos possíveis','orientacao',['si_decisao','si_acontecendo','si_parada','si_conselho']],
-['o_conselho','Receber um conselho das cartas','orientacao',['si_conselho','si_decisao','si_dificuldades','es_situacao','rs_conflitos']],
+['o_conselho','Conselho','orientacao',['si_conselho','si_decisao','si_dificuldades','es_situacao','rs_conflitos']],
 ['o_lidar','Saber como lidar com a situação','orientacao',['si_dificuldades','si_acontecendo','si_conselho','si_parada','es_situacao','rs_conflitos']],
 ['o_motivacoes','Investigar as motivações envolvidas','pessoa',['si_acontecendo','si_dificuldades']],
 ['o_parada','Entender por que minha vida parece parada','estagnacao',['si_parada']]];
@@ -521,20 +576,20 @@ const QUIZ_MODALIDADES={objetiva:{nome:'Pergunta Objetiva'},detalhada:{nome:'Per
    se uma dessas situações foi marcada. */
 const _AMOR_CTX=['am_interesse','am_conhecendo','am_relacionamento','am_confusa','am_afastou','pq_amor'];
 const QUIZ_METODOS=[
-{id:'campo_profissional',nome:'Campo Profissional',explora:["Qual imagem você transmite no ambiente de trabalho", "O que seus superiores pensam sobre você", "Como está seu desempenho profissional", "As tendências para sua permanência ou mudanças na carreira", "O que pode ser melhorado para alcançar melhores resultados"],situacoes:['tr_insatisfeita','tr_crescer','tr_mudar','tr_caminhos'],objetivos:['c_imagem','c_superiores','c_desempenho','c_permanencia','c_crescer','c_melhorar']},
-{id:'cha_de_sumico',nome:'Chá de Sumiço',explora:["Os verdadeiros motivos do afastamento ou sumiço", "Se essa pessoa ainda pensa em você", "Quais sentimentos ela nutre por você atualmente", "Se existe intenção de voltar a procurar você", "Se os caminhos de vocês ainda têm potencial para se reencontrar"],situacoes:['am_afastou','rs_afastou'],objetivos:['a_motivo','a_pensa','a_sentimentos','a_reaproximacao','r_insistir']},
-{id:'cruz_guia',nome:'Cruz Guia',explora:["O que está favorecendo a situação", "Quais obstáculos precisam de atenção", "Qual direção as energias estão tomando", "O possível resultado caso tudo continue como está", "O verdadeiro estado atual da questão"],situacoes:['tr_decisao','rs_manter','es_situacao','si_decisao','si_dificuldades','si_acontecendo','si_conselho','si_parada'],objetivos:['c_decisao','o_decisao','o_momento','o_pontos','o_obstaculos','o_desdobramentos','o_conselho','o_lidar']},
-{id:'encontro_do_amor',nome:'Encontro do Amor',explora:["Como você está energeticamente no amor", "Qual tipo de amor você realmente precisa", "O que precisa expressar para viver relações mais leves", "O que precisa aprender a doar e receber", "Como abrir caminhos para encontrar um novo amor"],situacoes:['am_caminhos'],exige:['am_caminhos'],objetivos:['n_atrair','n_tipo','n_caminhos','n_atitudes','s_curar']},
-{id:'insistir_ou_passar',nome:'Insistir ou Passar',explora:["Como está a energia da relação neste momento", "Se existe potencial para se tornar um relacionamento sério", "Quais são as verdadeiras intenções dessa pessoa", "Se vale a pena continuar investindo nessa relação", "Qual o conselho das cartas para tomar a melhor decisão amorosa"],situacoes:['am_continuar','am_confusa'],exige:['am_continuar','am_confusa','am_interesse','am_afastou','am_relacionamento','pq_amor','pq_ex'],objetivos:['r_insistir','p_intencoes','p_potencial']},
-{id:'interpretando_sonhos',nome:'Interpretando Sonhos',explora:["Por que determinado sonho veio até você", "Qual mensagem ele carrega para este momento", "O que pode estar oculto por trás dos símbolos e acontecimentos", "Qual conselho das cartas para compreender melhor o sonho"],situacoes:['so_recorrente','so_marcou','so_especifico'],objetivos:['so_porque','so_mensagem','so_simbolos','so_aviso','so_repete','so_conselho']},
-{id:'lanca_de_judas',nome:'Lança de Judas',explora:["Como essa pessoa se mostra ao mundo", "Quem ela realmente é", "O que a motiva", "Quais são suas verdadeiras intenções"],situacoes:['rs_desconfio','rs_compreender','tr_alguem','am_conhecendo','pq_amizade','pq_trabalho','pq_familia','pq_outra'],objetivos:['p_intencoes','p_quem','p_comportamento','p_confiar','o_motivacoes']},
+{id:'campo_profissional',nome:'Campo Profissional',explora:["Qual energia transmito no trabalho?", "O que meu/minha chefe pensa sobre mim?", "Estou sendo produtivo?", "Vou permanecer nesse trabalho?", "O que devo melhorar?"],situacoes:['tr_insatisfeita','tr_crescer','tr_mudar','tr_caminhos'],objetivos:['c_imagem', 'c_superiores', 'c_desempenho', 'c_permanencia', 'c_melhorar']},
+{id:'cha_de_sumico',nome:'Chá de Sumiço',explora:["Quais os motivos para essa pessoa se afastar ou sumir?", "Ela ainda pensa em mim?", "Quais sentimentos essa pessoa tem por mim?", "Tem intenção de me procurar?", "Temos caminhos juntos?"],situacoes:['am_afastou','rs_afastou'],objetivos:['a_motivo', 'a_pensa', 'a_sentimentos', 'a_procurar', 'a_reaproximacao']},
+{id:'cruz_guia',nome:'Cruz Guia',explora:["Aspectos positivos", "Aspectos negativos", "Caminhos ou direção", "Potencial resultado", "Estado atual"],situacoes:['tr_decisao','rs_manter','es_situacao','si_decisao','si_dificuldades','si_acontecendo','si_conselho','si_parada'],objetivos:['o_momento', 'o_pontos', 'o_obstaculos', 'o_desdobramentos']},
+{id:'encontro_do_amor',nome:'Encontro do Amor',explora:["Você agora", "Tipo de amor que você precisa", "O que você precisa expressar", "O que você precisa doar", "O que você precisa receber", "Como encontrar um novo amor?"],situacoes:['am_caminhos'],exige:['am_caminhos'],objetivos:['n_agora', 'n_atrair', 'n_tipo', 'n_caminhos', 'n_atitudes']},
+{id:'insistir_ou_passar',nome:'Insistir ou Passar',explora:["Como está a energia da relação?", "Nossa relação pode virar algo sério?", "Quais intenções essa pessoa tem comigo?", "Vale a pena investir nessa relação?", "Conselho"],situacoes:['am_continuar','am_confusa'],exige:['am_continuar','am_confusa','am_interesse','am_afastou','am_relacionamento','pq_amor','pq_ex'],objetivos:['r_insistir', 'a_energias', 'p_intencoes', 'p_potencial']},
+{id:'interpretando_sonhos',nome:'Interpretando Sonhos',explora:["Por que estou tendo esse sonho?", "O que esse sonho tem a me dizer?", "Qual a mensagem oculta nesse sonho?", "Conselho"],situacoes:['so_recorrente','so_marcou','so_especifico'],objetivos:['so_porque','so_mensagem','so_simbolos','so_aviso','so_repete','so_conselho']},
+{id:'lanca_de_judas',nome:'Lança de Judas',explora:["O que essa pessoa aparenta ser?", "Quem ela realmente é?", "Quais as motivações dessa pessoa?", "Quais as intenções dessa pessoa?"],situacoes:['rs_desconfio','rs_compreender','tr_alguem','am_conhecendo','pq_amizade','pq_trabalho','pq_familia','pq_outra'],objetivos:['p_aparenta', 'p_quem', 'p_motivacoes', 'o_motivacoes', 'p_intencoes']},
 {id:'meu_protetor',nome:'Meu Protetor',explora:["Qual energia seu guia transmite para você", "Como fortalecer sua conexão e se aproximar dessa energia", "Como seu guia atua em sua vida", "Quais ensinamentos procura lhe transmitir"],situacoes:['es_protetor','es_orientacao'],objetivos:['e_guia','e_conexao','e_atuacao','e_direcionamento']},
-{id:'meu_querido_ex',nome:'Meu Querido Ex',explora:["O que essa pessoa sente por você", "Quais são as tendências para o futuro da relação", "Se houve mudanças de atitudes e comportamentos", "Quais são as verdadeiras intenções envolvidas", "Qual o conselho das cartas para essa situação"],situacoes:['am_passado','pq_ex'],exige:['am_passado','pq_ex'],objetivos:['ps_ex','p_sente','p_intencoes','p_comportamento','r_futuro']},
-{id:'o_meu_amor',nome:'Oh, Meu Amor!',explora:["Quais são suas maiores qualidades", "O que precisa aprender a negar ou deixar para trás", "Quais dificuldades podem estar impedindo seu crescimento", "Quem é seu verdadeiro eu e como fortalecer sua essência"],situacoes:['am_padroes'],exige:['am_padroes'],objetivos:['s_padroes','s_essencia','s_limites']},
-{id:'relacoes_passadas',nome:'Relações Passadas',explora:["Como vocês se conheceram", "Qual era a proximidade e o vínculo entre vocês", "Como foi a relação e quais experiências marcaram essa história", "Se foi uma relação duradoura e como essa conexão se desenvolveu"],situacoes:['am_passado'],exige:['am_passado','pq_ex'],objetivos:['ps_relacao','ps_vinculo','ps_marcou']},
-{id:'sera_que_e_amor',nome:'Será que é Amor?',explora:["Se essa pessoa já reparou em você", "O que ela pensa sobre você", "Se existe potencial para que os caminhos de vocês se cruzem"],situacoes:['am_interesse','am_conhecendo','pq_amor'],exige:['am_interesse','am_conhecendo','pq_amor'],objetivos:['p_reparou','p_sente','p_potencial','p_comportamento']},
-{id:'templo_de_afrodite',nome:'Templo de Afrodite',explora:["Pensamentos de ambos", "Sentimentos de ambos", "Desejos de ambos", "Tendência futura da conexão"],situacoes:['am_relacionamento','am_confusa','am_afastou'],exige:_AMOR_CTX,objetivos:['p_sente','p_intencoes','r_desejos','r_futuro','a_energias']},
-{id:'tendencia_mensal',nome:'Tendência Mensal',explora:["Amoroso: tendências e possibilidades para sua vida amorosa", "Sentimental: como estarão suas emoções e seu estado emocional durante o mês", "Financeiro: energias, oportunidades e desafios financeiros", "Espiritual: energias em evidência na sua caminhada espiritual", "Obstáculo do mês: quais desafios ou situações podem exigir mais atenção", "Conselho: orientações para conduzir seu mês com mais consciência e direcionamento"],situacoes:[],objetivos:[]}
+{id:'meu_querido_ex',nome:'Meu Querido Ex',explora:["Sentimentos", "Possível futuro…", "Mudou as atitudes?", "Quais as intenções?", "Conselho"],situacoes:['am_passado','pq_ex'],exige:['am_passado','pq_ex'],objetivos:['ps_ex', 'p_sente', 'p_intencoes', 'p_comportamento', 'r_futuro']},
+{id:'o_meu_amor',nome:'Oh, Meu Amor!',explora:["Suas qualidades", "O que você deve dizer não", "Suas dificuldades", "Seu verdadeiro eu"],situacoes:['am_padroes'],exige:['am_padroes'],objetivos:['s_padroes', 's_essencia', 's_limites']},
+{id:'relacoes_passadas',nome:'Relações Passadas',explora:["Nós nos conhecemos? Como nos conhecemos?", "Qual proximidade existia?", "Como foi a relação?", "Foi uma relação duradoura?"],situacoes:['am_passado'],exige:['am_passado','pq_ex'],objetivos:['ps_relacao','ps_vinculo','ps_marcou']},
+{id:'sera_que_e_amor',nome:'Será que é Amor?',explora:["Essa pessoa já reparou em mim?", "O que ela pensa sobre mim?", "Temos caminhos juntos?"],situacoes:['am_interesse','am_conhecendo','pq_amor'],exige:['am_interesse','am_conhecendo','pq_amor'],objetivos:['p_reparou', 'p_pensa', 'p_potencial']},
+{id:'templo_de_afrodite',nome:'Templo de Afrodite',explora:["Pensamentos", "Sentimentos", "Desejos", "Obstáculo atual", "Tendência futura"],situacoes:['am_relacionamento','am_confusa','am_afastou'],exige:_AMOR_CTX,objetivos:['p_sente', 'p_pensa', 'r_desejos', 'r_obstaculo', 'r_futuro']},
+{id:'tendencia_mensal',nome:'Tendência Mensal',explora:["Amoroso/relações", "Profissional/financeiro", "Energia geral", "Obstáculo mensal", "Sentimental", "Espiritual", "Conselho"],situacoes:[],objetivos:[]}
 ].map((m,i)=>({prioridade:i,exige:null,...m}));
 
 /* ETAPA 4 · pergunta extra (múltipla). Só aparece quando métodos empatam.
@@ -570,8 +625,9 @@ if(emp.length<3)return null; /* 2 empatados aparecem juntos no resultado */
 /* 3 ou mais empatados: pergunta montada com o texto oficial de cada método */
 return{id:'c_din',pergunta:'Qual destas opções se parece mais com o que você quer saber?',opcoes:emp.slice(0,4).map(m=>({id:m.id,label:m.explora[0],pesos:{[m.id]:3}}))}}
 function quizPassos(s){if(s.area==='tendencia')return['area'];const p=['area','sit','obj'];if(quizComplemento(s))p.push('comp');return p}
-const quizCardMetodo=(m,falta)=>({id:m.id,nome:m.nome,descobrir:m.explora,falta:falta||[]});
-const quizCardMod=(k,O)=>({id:k,nome:QUIZ_MODALIDADES[k].nome,descobrir:O.map(i=>QUIZ_OBJ[i].label),falta:[]});
+function quizPreco(n){if(n==='Pergunta Objetiva')return 20;if(n==='Pergunta Detalhada')return 27;const x=(typeof M!=='undefined'?M:[]).find(a=>a[0]===n);return x?x[1]:null}
+const quizCardMetodo=(m,falta)=>({id:m.id,nome:m.nome,descobrir:m.explora,falta:falta||[],preco:quizPreco(m.nome)});
+const quizCardMod=(k,O)=>({id:k,nome:QUIZ_MODALIDADES[k].nome,descobrir:O.map(i=>QUIZ_OBJ[i].label),falta:[],preco:quizPreco(QUIZ_MODALIDADES[k].nome)});
 /* Regras do resultado:
    1 dúvida              -> Pergunta Objetiva + os 2 métodos que mais combinam
    2 dúvidas             -> Pergunta Detalhada + os 2 métodos que mais combinam
@@ -581,23 +637,22 @@ const quizCardMod=(k,O)=>({id:k,nome:QUIZ_MODALIDADES[k].nome,descobrir:O.map(i=
 function quizRecomendar(s){
 if(s.area==='tendencia')return{modalidade:null,metodos:[quizCardMetodo(quizMetodo('tendencia_mensal'))]};
 const O=s.obj,n=O.length,r=quizPontuar(s);
-const metodos=r.slice(0,2).map(x=>quizCardMetodo(x.m,O.filter(o=>!x.m.objetivos.includes(o)).map(o=>QUIZ_OBJ[o].label)));
+let metodos=r.map(x=>quizCardMetodo(x.m,O.filter(o=>!x.m.objetivos.includes(o)).map(o=>QUIZ_OBJ[o].label))).filter(c=>c.falta.length<3).slice(0,2);
 let modalidade=null;
 if(n===1)modalidade=quizCardMod('objetiva',O);
 else if(n===2)modalidade=quizCardMod('detalhada',O);
-else if(!r.length){modalidade=quizCardMod('detalhada',O.slice(0,2));modalidade.falta=O.slice(2).map(o=>QUIZ_OBJ[o].label)}
-return{modalidade,metodos}}
-const QUIZ_AVISO='Atenção: será necessário o acréscimo de uma Pergunta Objetiva ou a adaptação do método.';
-function quizMensagem(s,r){const b=x=>'• '+x,L=['Olá! Fiz o quiz da Cartas da Ayá e recebi uma indicação de tiragem.',''];
-if(r.modalidade)L.push('Atendimento indicado: '+r.modalidade.nome,'');
-if(r.metodos.length)L.push((r.metodos.length>1?'Métodos indicados: ':'Método indicado: ')+r.metodos.map(m=>m.nome).join(' e '),'');
+if(modalidade&&!r.length){modalidade.semMetodo=true;modalidade.preco=null}
+return{modalidade,metodos,personalizado:n>=3&&!metodos.length}}
+const quizAviso=x=>'ATENÇÃO (opcional com taxas): será necessário o acréscimo de uma '+(x.falta.length>1?'Pergunta Detalhada':'Pergunta Objetiva')+' ou a adaptação do método.';
+function quizMensagem(s,x,ctx){const b=t=>'• '+t,L=[x.personalizado?'Olá! Fiz o quiz da Cartas da Ayá e gostaria de um atendimento personalizado.':'Olá! Fiz o quiz da Cartas da Ayá e quero agendar: '+x.nome+(x.preco?' (R$ '+x.preco+',00)':(x.semMetodo?' (consulte valores adaptados)':''))+'.',''];
 L.push('Assunto escolhido: '+quizRot(QUIZ_AREAS,s.area));
-if(s.sit.length)L.push('','Situação:',...s.sit.map(x=>b(quizRot(QUIZ_SITUACOES[s.area],x))));
-if(s.obj.length)L.push('','O que desejo descobrir:',...s.obj.map(x=>b(QUIZ_OBJ[x].label)));
+if(s.sit.length)L.push('','Situação:',...s.sit.map(t=>b(quizRot(QUIZ_SITUACOES[s.area],t))));
+if(s.obj.length)L.push('','O que desejo descobrir:',...s.obj.map(t=>b(QUIZ_OBJ[t].label)));
 const e=quizEscolhidas(s);if(e.length)L.push('','Detalhe: '+e.map(o=>o.label).join('; '));
-r.metodos.concat(r.modalidade?[r.modalidade]:[]).filter(x=>x.falta.length).forEach(x=>L.push('',x.nome+' não cobre:',...x.falta.map(b),QUIZ_AVISO));
-return L.concat(['','Gostaria de saber mais sobre esse atendimento!']).join('\n')}
-const quizLink=(s,r)=>'https://wa.me/'+QUIZ_CONFIG.whatsapp+'?text='+encodeURIComponent(quizMensagem(s,r));
+if(x.falta&&x.falta.length)L.push('',x.nome+' não cobre:',...x.falta.map(b),quizAviso(x),...(x.preco&&x.id!=='objetiva'&&x.id!=='detalhada'?['Valor do método: R$ '+x.preco+',00']:[]));
+const c=(ctx||'').trim();if(c)L.push('','Contexto: '+c);
+return L.join('\n')}
+const quizLink=(s,x,ctx)=>'https://wa.me/'+QUIZ_CONFIG.whatsapp+'?text='+encodeURIComponent(quizMensagem(s,x,ctx));
 /*LOGIC_END*/
 /* ==================================================================
    INTERFACE (aparência e navegação) · usa só as funções acima
@@ -607,17 +662,34 @@ const qxVazio=()=>({area:'',sit:[],obj:[],comp:null});
 let QX={tela:'intro',etapa:'area',st:qxVazio()};
 const qxEsc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const QX_ORN='<p class="qx-orn" aria-hidden="true">✦ ❦ ✦</p>';
+function qxGoUpdate(){const a=document.getElementById('qxGo');if(!a)return;const r=quizRecomendar(QX.st),o=r.personalizado?{id:'personalizado',nome:'Atendimento personalizado',falta:[],personalizado:true}:[r.modalidade].concat(r.metodos).filter(Boolean).find(x=>x.id===QX.esc);
+ if(o){a.href=quizLink(QX.st,o,QX.ctx);a.target='_blank';a.rel='noopener';a.classList.remove('off');a.removeAttribute('aria-disabled')}else{a.removeAttribute('href');a.classList.add('off');a.setAttribute('aria-disabled','true')}}
+function qxResumoHtml(s){const sit=s.sit.map(x=>quizRot(QUIZ_SITUACOES[s.area],x)),obj=s.obj.map(x=>QUIZ_OBJ[x].label),det=quizEscolhidas(s).map(o=>o.label);
+ return `<div class="qx-sec qx-sum"><h4>Resumo das suas escolhas</h4><p><b>Assunto:</b> ${qxEsc(quizRot(QUIZ_AREAS,s.area))}</p>${sit.length?`<p><b>Situação:</b> ${qxEsc(sit.join('; '))}</p>`:''}${obj.length?`<p><b>Quero descobrir:</b> ${qxEsc(obj.join('; '))}</p>`:''}${det.length?`<p><b>Detalhe:</b> ${qxEsc(det.join('; '))}</p>`:''}</div>`}
 function quizStart(){QX={tela:'intro',etapa:'area',st:qxVazio()};qxRender()}
 const qxOpt=(l,a,id,on,multi)=>`<button type="button" class="qx-opt${on?' on':''}" data-a="${a}" data-id="${id}" aria-pressed="${!!on}"><i class="${multi?'':'r'}"></i><span>${qxEsc(l)}</span></button>`;
 const qxOk=()=>{const s=QX.st,e=QX.etapa;return e==='area'?!!s.area:e==='sit'?s.sit.length>0:e==='obj'?s.obj.length>0:!!(s.comp&&s.comp.opts.length)};
 function qxRender(){
  const s=QX.st;
  if(QX.tela==='intro'){qz.innerHTML=`<div class="qx-card">${QX_ORN}<h1 class="qx-t">Encontre a tiragem ideal para você</h1><p class="qx-p">Cada situação merece um olhar cuidadoso. Responda algumas perguntas para encontrarmos o método que melhor corresponde ao que você deseja compreender.</p><div class="qx-nav c"><button type="button" class="qx-btn" data-a="start">Começar quiz</button></div></div>`;return}
- if(QX.tela==='resultado'){const r=quizRecomendar(s),lis=a=>`<ul>${a.map(x=>`<li>${qxEsc(x)}</li>`).join('')}</ul>`,
-  av=x=>x.falta.length?`<div class="qx-alert"><p>Não cobre:</p>${lis(x.falta)}<p><b>Atenção:</b> será necessário o acréscimo de uma Pergunta Objetiva${x.id==='objetiva'||x.id==='detalhada'?'':' ou a adaptação do método'}.</p></div>`:'',
-  box=(k,x,pq)=>`<div class="qx-box${pq?' pq':''}"><p class="qx-k">${k}</p><h3 class="qx-nome">${qxEsc(x.nome)}</h3>${x.descobrir.length?`<p class="qx-d">Você poderá descobrir:</p>${lis(pq?x.descobrir.slice(0,3):x.descobrir)}`:''}${av(x)}</div>`,m=r.metodos;
-  qz.innerHTML=`<div class="qx-card qx-res">${QX_ORN}<h2 class="qx-t">Sua indicação está pronta!</h2>${r.modalidade?box('Para a sua dúvida',r.modalidade):''}${m[0]?box(r.modalidade?'Método mais parecido':'Método recomendado',m[0]):''}${m[1]?box('Outra opção que também combina',m[1],1):''}
-  <div class="qx-nav col"><a class="qx-btn" href="${quizLink(s,r)}" target="_blank" rel="noopener">Quero realizar essa tiragem</a><button type="button" class="qx-btn ghost" data-a="redo">Refazer quiz</button><button type="button" class="qx-link" data-a="backres">‹ Voltar e alterar respostas</button></div></div>`;return}
+ if(QX.tela==='resultado'){const r=quizRecomendar(s);
+  if(r.personalizado){QX.esc='personalizado';
+   qz.innerHTML=`<div class="qx-card qx-res">${QX_ORN}<h2 class="qx-t">Seu caso merece um olhar só seu</h2>${qxResumoHtml(s)}
+   <div class="qx-sec qx-pers"><h4>Atendimento personalizado</h4><p>Pelas suas respostas, o melhor caminho é um atendimento pensado só para você. Conte um pouquinho do que está vivendo e entre em contato: a Ayá prepara, com todo carinho, o formato que melhor acolhe a sua situação.</p></div>
+   <div class="qx-sec"><h4>Quer contar mais sobre a sua situação?</h4><p><i>Opcional, mas recomendado: ajuda a preparar o seu atendimento.</i></p><textarea id="qxDetail" rows="4" maxlength="600" aria-label="Contexto (opcional, mas recomendado)" placeholder="Escreva aqui, com as suas palavras.">${qxEsc(QX.ctx||'')}</textarea></div>
+   <div class="qx-nav col"><a id="qxGo" class="qx-btn">Entrar em contato pelo WhatsApp</a><button type="button" class="qx-btn ghost" data-a="redo">Refazer quiz</button><button type="button" class="qx-link" data-a="backres">‹ Voltar e alterar respostas</button></div></div>`;qxGoUpdate();return}
+  const lis=x=>`<ul>${x.map(y=>`<li>${qxEsc(y)}</li>`).join('')}</ul>`,
+  av=x=>x.falta.length?`<div class="qx-alert"><p>Não cobre:</p>${lis(x.falta)}<p><b>ATENÇÃO (opcional com taxas):</b> será necessário o acréscimo de uma ${x.falta.length>1?'Pergunta Detalhada':'Pergunta Objetiva'}${x.id==='objetiva'||x.id==='detalhada'?'':' ou a adaptação do método'}.</p>${x.preco&&x.id!=='objetiva'&&x.id!=='detalhada'?`<p><b>Valor do método:</b> R$ ${x.preco},00</p>`:''}</div>`:'',
+  ops=[r.modalidade].concat(r.metodos).filter(Boolean),multi=ops.length>1;
+  if(!ops.some(o=>o.id===QX.esc))QX.esc=multi?null:ops[0].id;
+  const rot=(o,i)=>o===r.modalidade?(s.obj.length>1?'Para as suas dúvidas':'Para a sua dúvida'):(o===r.metodos[0]?(r.modalidade?'Método mais parecido':'Método recomendado'):'Outra opção que também combina'),
+  box=(x,i)=>{const on=QX.esc===x.id;return `<div class="qx-box qx-pick pq${on?' on':''}${multi?'':' one'}" ${multi?`role="radio" aria-checked="${on}" tabindex="0" data-a="pick" data-id="${x.id}"`:''}>${multi?'<i class="qx-ri" aria-hidden="true"></i>':''}${x.preco?`<span class="qx-star" role="img" aria-label="R$ ${x.preco},00"><span>${x.preco}<small>,00</small></span></span>`:''}<p class="qx-k">${rot(x,i)}</p><h3 class="qx-nome">${qxEsc(x.nome)}</h3>${x.semMetodo?'<p class="qx-nota">Consulte valores adaptados</p>':''}${x.descobrir.length?`<p class="qx-d">Você poderá descobrir:</p>${lis(x.descobrir)}`:''}${av(x)}</div>`},
+  sit=s.sit.map(x=>quizRot(QUIZ_SITUACOES[s.area],x)),obj=s.obj.map(x=>QUIZ_OBJ[x].label),det=quizEscolhidas(s).map(o=>o.label),
+  resumo=`<div class="qx-sec qx-sum"><h4>Resumo das suas escolhas</h4><p><b>Assunto:</b> ${qxEsc(quizRot(QUIZ_AREAS,s.area))}</p>${sit.length?`<p><b>Situação:</b> ${qxEsc(sit.join('; '))}</p>`:''}${obj.length?`<p><b>Quero descobrir:</b> ${qxEsc(obj.join('; '))}</p>`:''}${det.length?`<p><b>Detalhe:</b> ${qxEsc(det.join('; '))}</p>`:''}</div>`;
+  qz.innerHTML=`<div class="qx-card qx-res">${QX_ORN}<h2 class="qx-t">Sua indicação está pronta!</h2>${resumo}
+  <div class="qx-sec"><h4>${multi?'Escolha a opção que você quer':'Indicação para você'}</h4><div ${multi?'role="radiogroup" aria-label="Opções indicadas"':''}>${ops.map(box).join('')}</div></div>
+  <div class="qx-sec"><h4>Quer contar mais sobre a sua situação?</h4><p><i>Opcional, mas recomendado: ajuda a preparar o seu atendimento.</i></p><textarea id="qxDetail" rows="4" maxlength="600" aria-label="Contexto (opcional, mas recomendado)" placeholder="Escreva aqui, com as suas palavras.">${qxEsc(QX.ctx||'')}</textarea></div>
+  <div class="qx-nav col"><a id="qxGo" class="qx-btn">Quero agendar essa tiragem</a>${multi?`<p class="qx-hint" id="qxHint"${QX.esc?' hidden':''}>Escolha uma das opções acima para continuar.</p>`:''}<button type="button" class="qx-btn ghost" data-a="redo">Refazer quiz</button><button type="button" class="qx-link" data-a="backres">‹ Voltar e alterar respostas</button></div></div>`;qxGoUpdate();return}
  const p=quizPassos(s),i=Math.max(0,p.indexOf(QX.etapa)),pct=Math.round((i+1)/(p.length+1)*100),ult=i===p.length-1;
  let t='',h='',c='';
  if(QX.etapa==='area'){t='Sobre qual assunto você deseja orientação?';h='Escolha com calma. Vou te ajudar a encontrar o caminho certo.';c=QUIZ_AREAS.map(([id,l])=>qxOpt(l,'area',id,s.area===id)).join('')}
@@ -626,6 +698,8 @@ function qxRender(){
  else{const d=quizComplemento(s);t=d.pergunta;h='Assim indico algo que realmente combine com você.';c=d.opcoes.map(o=>qxOpt(o.label,'comp',o.id,s.comp&&s.comp.opts.includes(o.id),1)).join('')}
  qz.innerHTML=`<div class="qx-card"><div class="qx-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><b style="width:${pct}%"></b></div><p class="qx-et">Etapa ${i+1} de ${p.length}</p><h2 class="qx-t">${qxEsc(t)}</h2>${h?`<p class="qx-p">${qxEsc(h)}</p>`:''}<div class="qx-ops">${c}</div>
  <div class="qx-nav"><button type="button" class="qx-btn ghost" data-a="back">Voltar</button><button type="button" class="qx-btn" data-a="next"${qxOk()?'':' disabled'}>${ult?'Ver minha indicação':'Avançar'}</button></div></div>`}
+qz.addEventListener('input',e=>{if(e.target.id==='qxDetail'){QX.ctx=e.target.value;qxGoUpdate()}});
+qz.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('[data-a="pick"]');if(b&&(e.key===' '||e.key==='Enter')){e.preventDefault();b.click()}});
 qz.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,id=b.dataset.id,s=QX.st;let rolar=true;
  const alt=(arr,x)=>arr.includes(x)?arr.filter(y=>y!==x):[...arr,x];
  if(a==='start'){QX.tela='etapa';QX.etapa='area'}
@@ -636,6 +710,7 @@ qz.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b||b.
  else if(a==='next'){const p=quizPassos(s),i=p.indexOf(QX.etapa);if(i>=p.length-1)QX.tela='resultado';else QX.etapa=p[i+1]}
  else if(a==='back'){const p=quizPassos(s),i=p.indexOf(QX.etapa);if(i<=0)QX.tela='intro';else QX.etapa=p[i-1]}
  else if(a==='backres'){const p=quizPassos(s);QX.tela='etapa';QX.etapa=p[p.length-1]}
+ else if(a==='pick'){QX.esc=id;rolar=false}
  else if(a==='redo'){quizStart()}
  qxRender();
  if(rolar)qz.scrollIntoView({behavior:'smooth',block:'start'});else{const n=qz.querySelector('[data-id="'+id+'"]');if(n)n.focus({preventScroll:true})}});
